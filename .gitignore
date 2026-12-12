@@ -1,0 +1,21 @@
+node_modules/
+# Build output: only the self-contained bundle dist/index.js is committed so that
+# GitHub-based plugin installs (${CURSOR_PLUGIN_ROOT}/dist/index.js) work without a build step.
+dist/*
+!dist/index.js
+coverage/
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+.vscode/
+.idea/
+tmp/
+.tmp/
+*.sqlite
+*.sqlite-*
+ledger*.json
