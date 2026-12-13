@@ -123,6 +123,12 @@ function tls(host: string) {
   return Object.freeze({ minVersion: "TLSv1.2", rejectUnauthorized: true, servername: host } as const);
 }
 
+// The cleartext IMAP test exception must never depend on DNS or a hosts file.
+// Keep the configured name for certificate validation on secure connections.
+function dialHost(host: string) {
+  return host === "localhost" ? "127.0.0.1" : host;
+}
+
 /**
  * Capture once at startup. Validation failures are deferred to the first mail
  * operation, including when a test override is invalid. No filesystem or socket I/O.
@@ -159,13 +165,13 @@ export function loadConfig(env: Env = process.env) {
     allowSend: options.ICLOUD_ALLOW_SEND,
     stateDir: options.ICLOUD_STATE_DIR ?? defaultStateDir(env),
     imap: Object.freeze({
-      host: options.ICLOUD_IMAP_HOST,
+      host: dialHost(options.ICLOUD_IMAP_HOST),
       port: options.ICLOUD_IMAP_PORT,
       secure: options.ICLOUD_IMAP_SECURE,
       tls: tls(options.ICLOUD_IMAP_HOST),
     }),
     smtp: Object.freeze({
-      host: options.ICLOUD_SMTP_HOST,
+      host: dialHost(options.ICLOUD_SMTP_HOST),
       port: options.ICLOUD_SMTP_PORT,
       secure: false,
       requireTLS: true,

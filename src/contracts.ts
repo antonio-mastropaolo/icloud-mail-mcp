@@ -66,7 +66,11 @@ export type DraftRef = {
 };
 export type StoredDraft<T> = { ref: DraftRef; message: T };
 export type DraftView = Omit<Mail.DraftDetail, keyof Mail.DraftStatus>;
-export type VerifiedDraft = StoredDraft<DraftView> & { content: DraftContent };
+export type VerifiedDraft = StoredDraft<DraftView> & {
+  content: DraftContent;
+  /** All persistent flags for approval revalidation, never exposed on the wire. */
+  flags: readonly string[];
+};
 
 export interface MailStore {
   /** All operations are scoped to one account. Authenticate lazily, read using PEEK. */

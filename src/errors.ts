@@ -46,10 +46,8 @@ const catalog = {
   INTERNAL_ERROR: ["server", "An unexpected error occurred.", "Check the current state and report the incident identifier if available."],
 } as const satisfies Record<string, readonly [ErrorService, string, string]>;
 
-export type WireErrorCode = keyof typeof catalog;
-// Keep the temporary factory failure out of published tool schemas.
-export type ErrorCode = WireErrorCode | "NOT_IMPLEMENTED";
-export const ERROR_CODES = Object.freeze(Object.keys(catalog) as WireErrorCode[]);
+export type ErrorCode = keyof typeof catalog;
+export const ERROR_CODES = Object.freeze(Object.keys(catalog) as ErrorCode[]);
 
 const opaqueId = z.string().regex(/^[A-Za-z0-9_-]{16,256}$/);
 export const errorSchema = z.strictObject({
@@ -63,14 +61,14 @@ export const errorSchema = z.strictObject({
   known_ids: z.array(opaqueId.regex(/^[fmdar]_/)).max(8).optional(),
   // Only a locally generated Message-ID may be included for reconciliation.
   internet_message_id: z.string().max(256).regex(/^<[A-Za-z0-9._-]{16,}@[A-Za-z0-9.-]+>$/).optional(),
-  incident_id: opaqueId.optional(),
+  incident_id: z.uuidv4().optional(),
 });
 export type MailError = z.infer<typeof errorSchema>;
 export type ErrorOptions = Partial<Pick<MailError,
   "service" | "effect" | "retry_after_seconds" | "known_ids" | "internet_message_id" | "incident_id"
 >> & { retryable?: boolean };
 
-const effects: Partial<Record<WireErrorCode, ErrorEffect>> = {
+const effects: Partial<Record<ErrorCode, ErrorEffect>> = {
   WRITE_UNCERTAIN: "unknown",
   MOVE_UNCERTAIN: "unknown",
   DRAFT_SAVE_UNCERTAIN: "unknown",
@@ -88,14 +86,15 @@ export class IcloudMailError extends Error {
   private readonly details: Partial<MailError>;
 
   constructor(code: ErrorCode, options: ErrorOptions = {}) {
-    const wireCode = code === "NOT_IMPLEMENTED" ? "CAPABILITY_UNAVAILABLE" : code;
-    const [service, message, hint] = catalog[wireCode];
+    const [service, message, hint] = catalog[code];
     super(message);
     this.name = "IcloudMailError";
     this.code = code;
-    this.hint = hint;
+    this.hint = code === "SEND_BLOCKED" && options.service === "config"
+      ? "The ledger requires node:sqlite. Use a Node.js 22.13+ build with SQLite enabled. Reads and new drafts remain available."
+      : hint;
     this.service = options.service ?? service;
-    this.effect = effects[wireCode] ?? options.effect ?? "none";
+    this.effect = effects[code] ?? options.effect ?? "none";
     // Set retryable only for a transient read. The MCP boundary also checks the tool hint.
     this.retryable = options.retryable === true && transient.has(code) && this.effect === "none";
     this.details = {};
@@ -106,7 +105,7 @@ export class IcloudMailError extends Error {
   }
 
   toJSON(): MailError {
-    const code = this.code === "NOT_IMPLEMENTED" ? "CAPABILITY_UNAVAILABLE" : this.code;
+    const code = this.code;
     return {
       code, message: catalog[code][1], hint: this.hint, service: this.service,
       retryable: this.retryable, effect: this.effect, ...this.details,

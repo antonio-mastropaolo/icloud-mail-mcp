@@ -1,6 +1,9 @@
-import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
-import { loadConfig, publicConfig } from "./config.js";
-import { createServer } from "./mcp/server.js";
+import { createLogger } from "./logger.js";
+import { main } from "./server.js";
 
-const server = createServer(publicConfig(loadConfig()));
-await server.connect(new StdioServerTransport());
+try {
+  await main();
+} catch {
+  createLogger().log({ event: "error", code: "INTERNAL_ERROR" });
+  process.exitCode = 1;
+}
