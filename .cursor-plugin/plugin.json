@@ -1,0 +1,36 @@
+{
+  "name": "icloud-mail-mcp",
+  "version": "0.1.0",
+  "description": "Search, read and organize iCloud Mail. Save drafts and optionally send a reviewed draft with your approval.",
+  "author": { "name": "Antonio Mastropaolo" },
+  "homepage": "https://github.com/antonio-mastropaolo/icloud-mail-mcp",
+  "repository": "https://github.com/antonio-mastropaolo/icloud-mail-mcp",
+  "license": "MIT",
+  "keywords": ["icloud", "mail", "email", "imap", "smtp", "drafts", "mcp", "grok-bot"],
+  "logo": "assets/logo.svg",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "ICLOUD_EMAIL": {
+        "type": "string",
+        "title": "iCloud Mail address",
+        "description": "Full sign-in address for one private iCloud Mail account.",
+        "minLength": 1
+      },
+      "ICLOUD_APP_PASSWORD": {
+        "type": "string",
+        "title": "Apple app-specific password (secret)",
+        "description": "Generate a dedicated password at account.apple.com. Never enter your primary password or use shared settings.",
+        "minLength": 1
+      },
+      "ICLOUD_ALLOW_SEND": {
+        "type": "string",
+        "title": "Allow sending approved drafts",
+        "description": "Leave false to disable SMTP. Each send still requires a private approval form.",
+        "enum": ["false", "true"],
+        "default": "false"
+      }
+    },
+    "required": ["ICLOUD_EMAIL", "ICLOUD_APP_PASSWORD"]
+  }
+}

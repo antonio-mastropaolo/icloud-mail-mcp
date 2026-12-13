@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">iCloud Mail MCP — a cloud in an open envelope</title>
+  <path fill="#142C68" d="M0 0h1024v1024H0z"/>
+  <path fill="#69E2FA" d="M202 423a128 128 0 0 1 125-106 191 191 0 0 1 370 0 128 128 0 0 1 125 106L532 631q-20 14-40 0Z"/>
+  <g stroke="#142C68" stroke-linejoin="round">
+    <path fill="#FFF" stroke-width="38" d="M153 412 512 669 871 412v341a90 90 0 0 1-90 90H243a90 90 0 0 1-90-90Z"/>
+    <path stroke-width="30" d="M174 820 419 602m431 218L605 602"/>
+  </g>
+</svg>

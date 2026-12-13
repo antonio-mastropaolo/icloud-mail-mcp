@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a reproducible problem using synthetic data only.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Never paste mail, addresses, credentials, tokens, protocol logs or a ledger.
+        For vulnerabilities, follow [SECURITY.md](https://github.com/antonio-mastropaolo/icloud-mail-mcp/blob/main/SECURITY.md).
+  - type: input
+    id: environment
+    attributes:
+      label: Server version, Node version, OS and MCP client
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce with synthetic data
+      description: Include the tool name and sanitized error code if available.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you expect and what happened instead?
+    validations:
+      required: true

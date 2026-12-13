@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "mail": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CURSOR_PLUGIN_ROOT}/dist/index.js"],
+      "env": {
+        "ICLOUD_EMAIL": "${ICLOUD_EMAIL}",
+        "ICLOUD_APP_PASSWORD": "${ICLOUD_APP_PASSWORD}",
+        "ICLOUD_ALLOW_SEND": "${ICLOUD_ALLOW_SEND}"
+      }
+    }
+  }
+}
