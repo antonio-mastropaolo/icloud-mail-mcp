@@ -10,7 +10,6 @@ export default defineConfig({
   test: {
     environment: "node",
     exclude: [...configDefaults.exclude, "**/dist/**", "**/tests/live/**"],
-    passWithNoTests: true,
     restoreMocks: true,
     unstubEnvs: true,
   },
